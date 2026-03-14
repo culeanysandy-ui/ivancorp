@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact – IVAnCorpMD | Reparații la Cheie Moldova</title>
+<meta name="description" content="Contactează IVAnCorpMD pentru o evaluare gratuită a proiectului tău de renovare. Sună sau trimite un email acum!">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#121212;color:white;overflow-x:hidden;}
+
+/* NAVIGATION */
+nav{position:fixed;width:100%;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(15px);background:rgba(30,30,30,0.95);z-index:999;border-bottom:1px solid rgba(255,183,77,0.3);}
+nav .logo{font-weight:800;font-size:24px;letter-spacing:2px;color:#ffb74d;text-transform:uppercase;cursor:pointer;transition:.3s;}
+nav .logo:hover{color:#f57c00;transform:scale(1.05);}
+nav a{color:white;text-decoration:none;margin-left:30px;font-weight:500;transition:.3s;position:relative;}
+nav a:hover{color:#ffb74d;}
+nav a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:#ffb74d;transition:.3s;}
+nav a:hover::after{width:100%;}
+
+/* PAGE HEADER */
+.page-header{
+  padding:150px 20px 60px;
+  text-align:center;
+  background: radial-gradient(circle at top left, #ffb74d33, transparent 50%),
+              radial-gradient(circle at bottom right, #f57c00cc, transparent 50%);
+}
+.page-header h1{font-size:48px;color:#ffb74d;margin-bottom:15px;text-transform:uppercase;}
+.page-header p{font-size:18px;opacity:.8;max-width:600px;margin:0 auto;}
+
+/* CONTACT SECTION */
+.contact-section{padding:60px 20px 100px;}
+.contact-container{
+  max-width:1200px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  background:rgba(255,255,255,0.03);
+  border-radius:20px;
+  padding:50px;
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,183,77,0.2);
+}
+
+/* CONTACT INFO */
+.contact-info h2{font-size:28px;color:#ffb74d;margin-bottom:30px;}
+.info-item{
+  display:flex;
+  align-items:flex-start;
+  gap:15px;
+  margin-bottom:30px;
+}
+.info-icon{
+  width:50px;
+  height:50px;
+  background:rgba(255,183,77,0.1);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  color:#ffb74d;
+}
+.info-content h3{font-size:18px;margin-bottom:5px;color:#ffb74d;}
+.info-content p{font-size:16px;opacity:.9;line-height:1.5;}
+.info-content a{color:white;text-decoration:none;transition:.3s;}
+.info-content a:hover{color:#ffb74d;}
+
+/* CONTACT BUTTONS */
+.contact-buttons{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  margin-top:30px;
+}
+.contact-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 25px;
+  border:none;
+  border-radius:50px;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+  text-decoration:none;
+}
+.contact-button.phone{
+  background:#ffb74d;
+  color:#121212;
+}
+.contact-button.phone:hover{
+  background:#f57c00;
+  color:white;
+  transform:scale(1.02);
+  box-shadow:0 10px 20px rgba(255,183,77,0.3);
+}
+.contact-button.email{
+  background:rgba(255,255,255,0.1);
+  color:white;
+  border:1px solid rgba(255,183,77,0.5);
+}
+.contact-button.email:hover{
+  background:rgba(255,183,77,0.2);
+  transform:scale(1.02);
+}
+
+/* CONTACT FORM */
+.contact-form h2{font-size:28px;color:#ffb74d;margin-bottom:30px;}
+.form-group{margin-bottom:20px;}
+.form-group input,
+.form-group textarea,
+.form-group select{
+  width:100%;
+  padding:15px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,183,77,0.3);
+  border-radius:10px;
+  color:white;
+  font-size:16px;
+  transition:.3s;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+  outline:none;
+  border-color:#ffb74d;
+  background:rgba(255,183,77,0.1);
+}
+.form-group textarea{min-height:120px;resize:vertical;}
+.form-group select option{background:#121212;color:white;}
+.form-group button{
+  width:100%;
+  padding:15px;
+  background:#ffb74d;
+  color:#121212;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+.form-group button:hover{
+  background:#f57c00;
+  color:white;
+  transform:scale(1.02);
+}
+
+/* SUCCESS MESSAGE */
+.success-message{
+  display:none;
+  text-align:center;
+  padding:40px;
+  background:rgba(255,183,77,0.1);
+  border-radius:15px;
+  border:2px solid #ffb74d;
+}
+.success-message.show{display:block;}
+.success-message .icon{
+  font-size:64px;
+  color:#ffb74d;
+  margin-bottom:20px;
+}
+.success-message h3{font-size:28px;color:#ffb74d;margin-bottom:15px;}
+.success-message p{font-size:18px;opacity:.9;margin-bottom:25px;}
+.success-message button{
+  padding:12px 30px;
+  background:#ffb74d;
+  color:#121212;
+  border:none;
+  border-radius:50px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+.success-message button:hover{background:#f57c00;color:white;}
+
+/* PROGRAMARE */
+.programare-section{
+  max-width:1200px; margin:0 auto 80px; padding:0 20px;
+}
+.programare-container{
+  background:#2a2a2a; padding:40px; border-radius:20px; 
+  border:1px solid rgba(255,183,77,0.2);
+}
+.programare-container h2{color:#ffb74d; margin-bottom:20px;}
+.programare-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:15px;
+}
+.programare-grid input{
+  padding:12px; background:#333; color:white; 
+  border:1px solid #ffb74d; border-radius:8px;
+}
+.programare-full{width:100%; margin-bottom:15px;}
+
+/* MAP SECTION */
+.map-section{
+  padding:0 20px 80px;
+  max-width:1200px;
+  margin:0 auto;
+}
+.map-container{
+  background:rgba(255,255,255,0.03);
+  border-radius:20px;
+  padding:30px;
+  border:1px solid rgba(255,183,77,0.2);
+}
+.map-container h2{
+  text-align:center;
+  color:#ffb74d;
+  margin-bottom:30px;
+  font-size:28px;
+}
+.map-container iframe{
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* FOOTER */
+footer{padding:40px 60px;background:#111;text-align:center;color:#888;}
+footer a{color:#ffb74d;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* RESPONSIVE */
+@media(max-width:968px){
+  .contact-container{grid-template-columns:1fr;}
+  .programare-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  nav{padding:15px 20px;flex-direction:column;gap:10px;}
+  nav a{margin:0 15px;}
+  .page-header{padding:120px 20px 40px;}
+  .page-header h1{font-size:36px;}
+  .contact-container{padding:30px;}
+  .programare-container{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">IVAnCorpMD</div>
+  <div>
+    <a href="index.html">Acasă</a>
+    <a href="servicii.html">Servicii</a>
+    <a href="despre.html">Despre</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Contactează-ne</h1>
+  <p>Suntem aici să răspundem la întrebările tale și să oferim o evaluare gratuită pentru proiectul tău.</p>
+</div>
+
+<section class="contact-section">
+  <div class="contact-container">
+    <div class="contact-info">
+      <h2>Informații de Contact</h2>
+      
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-content">
+          <h3>Telefon</h3>
+          <p><a href="tel:+37360799839">+373 607 99839</a></p>
+          <p style="font-size:14px; opacity:.7;">Luni-Vineri: 9:00 - 18:00</p>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div class="info-content">
+          <h3>Email</h3>
+          <p><a href="mailto:sanduculeanu01@gmail.com">sanduculeanu01@gmail.com</a></p>
+          <p style="font-size:14px; opacity:.7;">Răspundem în 24 ore</p>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-content">
+          <h3>Adresă</h3>
+          <p>Stefan cel Mare 26</p>
+          <p>Strășeni, Moldova</p>
+        </div>
+      </div>
+      
+      <div class="contact-buttons">
+        <a href="tel:+37360799839" class="contact-button phone">
+          <span>📞</span> Sună acum
+        </a>
+        <a href="mailto:sanduculeanu01@gmail.com" class="contact-button email">
+          <span>✉️</span> Trimite email
+        </a>
+      </div>
+    </div>
+    
+    <div class="contact-form">
+      <h2>Trimite un mesaj</h2>
+      
+      <form id="contactForm" action="https://formspree.io/f/mwvrnezg" method="POST">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="Numele tău" required>
+        </div>
+        <div class="form-group">
+          <input type="email" name="email" placeholder="Email" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" name="phone" placeholder="Telefon (opțional)">
+        </div>
+        <div class="form-group">
+          <select name="service">
+            <option value="" disabled selected>Tip service (opțional)</option>
+            <option value="Apartament">Renovare Apartament</option>
+            <option value="Casa">Renovare Casă</option>
+            <option value="Comercial">Spațiu Comercial</option>
+            <option value="Design">Design Interior</option>
+            <option value="Altele">Altele</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea name="message" placeholder="Mesajul tău..." required></textarea>
+        </div>
+        <div class="form-group">
+          <button type="submit">Trimite mesaj</button>
+        </div>
+      </form>
+      
+      <div id="successMessage" class="success-message">
+        <div class="icon">✓</div>
+        <h3>Mesaj trimis cu succes!</h3>
+        <p>Îți mulțumim pentru mesaj. Te vom contacta în cel mai scurt timp posibil.</p>
+        <button onclick="window.location.href='index.html'">Înapoi la Acasă</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMARE ONLINE -->
+<section class="programare-section">
+  <div class="programare-container">
+    <h2>📅 Programare Online</h2>
+    <p style="margin-bottom:20px; opacity:.8;">Alege data și ora pentru o consultație gratuită</p>
+    
+    <form action="https://formspree.io/f/mwvrnezg" method="POST">
+      <input type="hidden" name="tip" value="programare">
+      
+      <div class="programare-grid">
+        <input type="text" name="nume" placeholder="Numele tău" required>
+        <input type="email" name="email" placeholder="Email" required>
+      </div>
+      
+      <div class="programare-grid">
+        <input type="date" name="data" required>
+        <input type="time" name="ora" required>
+      </div>
+      
+      <input type="tel" name="telefon" placeholder="Telefon" class="programare-full" required>
+      
+      <button type="submit" style="width:100%; padding:15px; background:#ffb74d; color:#121212; border:none; border-radius:8px; font-weight:600; cursor:pointer;">
+        Programează-te
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section">
+  <div class="map-container">
+    <h2>Unde ne găsești</h2>
+    <div style="width: 100%; height: 350px; border-radius: 15px; overflow: hidden;">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2720.123!2d28.6078!3d47.1422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40c97b8a7b8b8b8b%3A0x123456789abcdef!2sStefan%20cel%20Mare%2026%2C%20Str%C4%83%C8%99eni%2C%20Moldova!5e0!3m2!1sen!2s!4v1234567890" 
+        width="100%" 
+        height="100%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy">
+      </iframe>
+    </div>
+    <p style="text-align:center; margin-top:15px; opacity:.8;">Stefan cel Mare 26, Strășeni, Moldova</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 IVAnCorpMD. Toate drepturile rezervate. | <a href="index.html">Acasă</a> | <a href="servicii.html">Servicii</a> | <a href="despre.html">Despre</a> | <a href="galerie.html">Galerie</a> | <a href="blog.html">Blog</a> | <a href="contact.html">Contact</a>
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const form = e.target;
+  const formData = new FormData(form);
+  
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+    
+    if (response.ok) {
+      form.style.display = 'none';
+      document.getElementById('successMessage').classList.add('show');
+    } else {
+      alert('A apărut o eroare. Te rugăm să încerci din nou sau să ne contactezi direct prin telefon/email.');
+    }
+  } catch (error) {
+    alert('A apărut o eroare de conexiune. Te rugăm să încerci din nou.');
+  }
+});
+</script>
+
+</body>
+</html>

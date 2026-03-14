@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicii – IVAnCorpMD | Reparații la Cheie Moldova</title>
+<meta name="description" content="IVAnCorpMD oferă servicii complete de reparații la cheie: apartamente, case, spații comerciale și design interior. Calitate garantată în Moldova.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#121212;color:white;overflow-x:hidden;}
+
+/* NAVIGATION */
+nav{position:fixed;width:100%;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(15px);background:rgba(30,30,30,0.95);z-index:999;border-bottom:1px solid rgba(255,183,77,0.3);}
+nav .logo{font-weight:800;font-size:24px;letter-spacing:2px;color:#ffb74d;text-transform:uppercase;cursor:pointer;transition:.3s;}
+nav .logo:hover{color:#f57c00;transform:scale(1.05);}
+nav a{color:white;text-decoration:none;margin-left:30px;font-weight:500;transition:.3s;position:relative;}
+nav a:hover{color:#ffb74d;}
+nav a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:#ffb74d;transition:.3s;}
+nav a:hover::after{width:100%;}
+
+/* PAGE HEADER */
+.page-header{
+  padding:150px 20px 80px;
+  text-align:center;
+  background: radial-gradient(circle at top left, #ffb74d33, transparent 50%),
+              radial-gradient(circle at bottom right, #f57c00cc, transparent 50%);
+}
+.page-header h1{font-size:48px;color:#ffb74d;margin-bottom:15px;text-transform:uppercase;}
+.page-header p{font-size:18px;opacity:.8;max-width:700px;margin:0 auto;}
+
+/* SERVICES GRID */
+.services-section{padding:60px 60px 100px;}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+  gap:30px;
+  max-width:1400px;
+  margin:0 auto;
+}
+.service-card{
+  background:rgba(255,255,255,0.05);
+  border-radius:15px;
+  padding:40px 30px;
+  border-left:5px solid #ffb74d;
+  transition:.3s;
+  backdrop-filter:blur(10px);
+}
+.service-card:hover{background:rgba(255,183,77,0.15);transform:translateY(-10px);}
+.service-card h3{font-size:26px;color:#ffb74d;margin-bottom:15px;}
+.service-card p{opacity:.85;line-height:1.6;margin-bottom:20px;}
+.service-features{list-style:none;margin-top:20px;}
+.service-features li{margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.service-features li::before{content:"✓";color:#ffb74d;font-weight:bold;font-size:18px;}
+
+/* CTA */
+.cta{
+  text-align:center;padding:80px 20px;
+  background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 100%);
+  border-top:1px solid rgba(255,183,77,0.3);
+  border-bottom:1px solid rgba(255,183,77,0.3);
+}
+.cta h2{font-size:32px;color:#ffb74d;margin-bottom:20px;}
+.cta button{
+  padding:15px 45px;border:none;border-radius:50px;font-size:18px;
+  background:#ffb74d;color:#121212;cursor:pointer;transition:.3s;
+  font-weight:600;letter-spacing:1px;
+}
+.cta button:hover{background:#f57c00;color:white;transform:scale(1.05);}
+
+/* FOOTER */
+footer{padding:40px 60px;background:#111;text-align:center;color:#888;}
+footer a{color:#ffb74d;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:15px 20px;flex-direction:column;gap:10px;}
+  nav a{margin:0 15px;}
+  .page-header{padding:120px 20px 60px;}
+  .page-header h1{font-size:36px;}
+  .services-section{padding:40px 20px;}
+  .services-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">IVAnCorpMD</div>
+  <div>
+    <a href="index.html">Acasă</a>
+    <a href="servicii.html">Servicii</a>
+    <a href="despre.html">Despre</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Serviciile Noastre</h1>
+  <p>Oferim soluții complete de renovare la cheie, adaptate nevoilor tale. Calitate premium, termene exacte și prețuri transparente.</p>
+</div>
+
+<section class="services-section">
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Reparații Apartamente</h3>
+      <p>Servicii complete de renovare a apartamentelor, de la gresie și faianță până la instalații electrice și sanitare.</p>
+      <ul class="service-features">
+        <li>Finisaje premium</li>
+        <li>Înlocuire instalații</li>
+        <li>Mobilier la comandă</li>
+        <li>Termen: 2-4 săptămâni</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <h3>Reparații Case</h3>
+      <p>Renovări la cheie pentru case, cu materiale de calitate și echipă profesionistă. De la fundație la acoperiș.</p>
+      <ul class="service-features">
+        <li>Izolații termice</li>
+        <li>Acoperiș și fațade</li>
+        <li>Instalații complete</li>
+        <li>Design peisagistic</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <h3>Spații Comerciale</h3>
+      <p>Servicii rapide și curate pentru birouri, magazine și spații comerciale în toată Moldova.</p>
+      <ul class="service-features">
+        <li>Lucrări în program non-stop</li>
+        <li>Materiale ignifuge</li>
+        <li>Conform norme sanitare</li>
+        <li>Termen: 1-3 săptămâni</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <h3>Design Interior</h3>
+      <p>Consultanță și implementare de design modern pentru orice proiect de renovare.</p>
+      <ul class="service-features">
+        <li>Proiecte 3D personalizate</li>
+        <li>Selecție materiale</li>
+        <li>Mobilier personalizat</li>
+        <li>Coordonare șantier</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <h3>Instalații Electrice</h3>
+      <p>Reabilitare completă sau parțială a instalațiilor electrice, cu materiale certificate.</p>
+      <ul class="service-features">
+        <li>Tablor electrice</li>
+        <li>Prize și întrerupătoare</li>
+        <li>Sisteme de iluminat</li>
+        <li>Automation smart home</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <h3>Instalații Sanitare</h3>
+      <p>Înlocuire sau montaj instalații sanitare, centrale termice și băi complete.</p>
+      <ul class="service-features">
+        <li>Țevi și fittinguri</li>
+        <li>Încălzire în pardoseală</li>
+        <li>Centrale termice</li>
+        <li>Grupuri sanitare</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ai nevoie de o ofertă personalizată?</h2>
+  <p style="margin-bottom:20px;opacity:.8;">Contactează-ne acum și primiți o evaluare gratuită a proiectului tău!</p>
+  <button onclick="window.location.href='contact.html'">Cere Ofertă</button>
+</section>
+
+<footer>
+  © 2026 IVAnCorpMD. Toate drepturile rezervate. | <a href="index.html">Acasă</a> | <a href="servicii.html">Servicii</a> | <a href="despre.html">Despre</a> | <a href="galerie.html">Galerie</a> | <a href="blog.html">Blog</a> | <a href="contact.html">Contact</a>
+</footer>
+
+</body>
+</html>

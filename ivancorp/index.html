@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acasă – IVAnCorpMD | Reparații la Cheie Moldova</title>
+<meta name="description" content="IVAnCorpMD oferă servicii complete de reparații la cheie în Moldova. Renovări rezidențiale și comerciale cu design modern și execuție profesională.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#121212;color:white;overflow-x:hidden;}
+
+/* NAVIGATION */
+nav{position:fixed;width:100%;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(15px);background:rgba(30,30,30,0.95);z-index:999;border-bottom:1px solid rgba(255,183,77,0.3);}
+nav .logo{font-weight:800;font-size:24px;letter-spacing:2px;color:#ffb74d;text-transform:uppercase;cursor:pointer;transition:.3s;}
+nav .logo:hover{color:#f57c00;transform:scale(1.05);}
+nav a{color:white;text-decoration:none;margin-left:30px;font-weight:500;transition:.3s;position:relative;}
+nav a:hover{color:#ffb74d;}
+nav a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:#ffb74d;transition:.3s;}
+nav a:hover::after{width:100%;}
+
+/* HERO SECTION */
+.hero {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background: radial-gradient(circle at top left, #ffb74d33, transparent 50%),
+              radial-gradient(circle at bottom right, #f57c00cc, transparent 50%),
+              linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  color:white;
+  position:relative;
+}
+.hero-content{max-width:800px;padding:0 20px;}
+.hero h1{font-size:56px;font-weight:800;margin-bottom:20px;text-transform:uppercase;}
+.hero h1 span{color:#ffb74d;}
+.hero p{font-size:20px;opacity:.9;margin-bottom:30px;line-height:1.6;}
+.hero button{
+  padding:15px 45px;border:none;border-radius:50px;
+  background:#ffb74d;color:#121212;font-size:18px;
+  font-weight:600;cursor:pointer;transition:.3s;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.hero button:hover{background:#f57c00;color:white;transform:scale(1.05);box-shadow:0 10px 25px rgba(255,183,77,0.4);}
+
+/* SERVICES SECTION */
+.section{padding:100px 60px;}
+.section-title{text-align:center;margin-bottom:60px;}
+.section-title h2{font-size:36px;color:#ffb74d;margin-bottom:15px;text-transform:uppercase;}
+.section-title p{font-size:18px;opacity:.8;max-width:700px;margin:0 auto;}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;}
+.service-card{
+  background:rgba(255,255,255,0.05);
+  border-radius:15px;
+  padding:35px 25px;
+  border-left:5px solid #ffb74d;
+  transition:.3s;
+  backdrop-filter:blur(10px);
+}
+.service-card:hover{background:rgba(255,183,77,0.15);transform:translateY(-10px);}
+.service-card h3{font-size:24px;color:#ffb74d;margin-bottom:15px;}
+.service-card p{opacity:.85;line-height:1.6;margin-bottom:20px;}
+.service-link{color:#ffb74d;text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:5px;}
+.service-link:hover{color:#f57c00;}
+
+/* CTA SECTION */
+.cta{
+  text-align:center;padding:80px 20px;
+  background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 100%);
+  border-top:1px solid rgba(255,183,77,0.3);
+  border-bottom:1px solid rgba(255,183,77,0.3);
+}
+.cta h2{font-size:32px;color:#ffb74d;margin-bottom:20px;}
+.cta button{
+  padding:15px 45px;border:none;border-radius:50px;font-size:18px;
+  background:#ffb74d;color:#121212;cursor:pointer;transition:.3s;
+  font-weight:600;letter-spacing:1px;
+}
+.cta button:hover{background:#f57c00;color:white;transform:scale(1.05);}
+
+/* CALCULATOR */
+.calculator-section{padding:80px 20px; background:#1a1a1a;}
+.calculator-container{max-width:800px; margin:0 auto; text-align:center;}
+.calculator-container h2{font-size:36px; color:#ffb74d; margin-bottom:20px;}
+.calculator-box{background:#2a2a2a; padding:40px; border-radius:20px;}
+.calculator-box select, .calculator-box input{
+  width:100%; padding:15px; background:#333; color:white; 
+  border:1px solid #ffb74d; border-radius:10px; margin-bottom:25px;
+}
+.calc-btn{
+  width:100%; padding:15px; background:#ffb74d; color:#121212; 
+  border:none; border-radius:10px; font-size:18px; font-weight:600; 
+  cursor:pointer; margin-bottom:20px;
+}
+.calc-btn:hover{background:#f57c00; color:white;}
+#rezultatCalculator{
+  font-size:24px; font-weight:800; color:#ffb74d; 
+  padding:20px; background:#333; border-radius:10px; display:none;
+}
+
+/* TESTIMONIALE */
+.testimoniale-section{padding:80px 20px;}
+.testimoniale-grid{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); 
+  gap:30px; max-width:1200px; margin:0 auto;
+}
+.testimonial-card{
+  background:#2a2a2a; padding:30px; border-radius:15px; 
+  border-left:5px solid #ffb74d;
+}
+.testimonial-header{
+  display:flex; align-items:center; gap:15px; margin-bottom:20px;
+}
+.testimonial-header img{
+  width:60px; height:60px; border-radius:50%; object-fit:cover;
+}
+.testimonial-header h3{color:#ffb74d;}
+.rating{color:#ffb74d;}
+.testimonial-text{font-style:italic; opacity:.9; line-height:1.6;}
+.testimonial-location{margin-top:15px; font-size:14px; opacity:.6;}
+
+/* FOOTER */
+footer{padding:40px 60px;background:#111;text-align:center;color:#888;}
+footer a{color:#ffb74d;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:15px 20px;flex-direction:column;gap:10px;}
+  nav a{margin:0 15px;}
+  .hero h1{font-size:36px;}
+  .section{padding:60px 20px;}
+  .services-grid{gap:20px;}
+  .calculator-box{padding:20px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">IVAnCorpMD</div>
+  <div>
+    <a href="index.html">Acasă</a>
+    <a href="servicii.html">Servicii</a>
+    <a href="despre.html">Despre</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1><span>Transformăm</span> Spațiile Tale</h1>
+    <p>Reparații la cheie, design modern și execuție profesională în toată Moldova. De la apartamente la spații comerciale, realizăm visul tău.</p>
+    <button onclick="window.location.href='servicii.html'">Vezi Serviciile</button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <h2>Serviciile Noastre</h2>
+    <p>Oferim soluții complete pentru orice tip de renovare, cu atenție la detalii și materiale de calitate premium.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Renovări Rezidențiale</h3>
+      <p>Reparații complete pentru apartamente și case, cu finisaje premium și design modern. Include instalații electrice, sanitare și finisaje.</p>
+      <a href="servicii.html" class="service-link">Află mai mult →</a>
+    </div>
+    <div class="service-card">
+      <h3>Renovări Comerciale</h3>
+      <p>Birouri, magazine și spații comerciale – lucrăm rapid și profesional, fără a perturba activitatea ta. Soluții personalizate pentru business.</p>
+      <a href="servicii.html" class="service-link">Află mai mult →</a>
+    </div>
+    <div class="service-card">
+      <h3>Design Interior</h3>
+      <p>Proiectăm și implementăm design modern pentru fiecare spațiu. De la concept la realizare, transformăm orice încăpere într-un loc special.</p>
+      <a href="servicii.html" class="service-link">Află mai mult →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR PRET -->
+<section class="calculator-section">
+  <div class="calculator-container">
+    <h2>Calculator Estimativ</h2>
+    <p style="margin-bottom:40px; opacity:.8;">Află rapid costul estimat pentru renovarea ta</p>
+    
+    <div class="calculator-box">
+      <div style="text-align:left;">
+        <label style="display:block; margin-bottom:10px; color:#ffb74d;">Tip proprietate:</label>
+        <select id="tipProprietate">
+          <option value="apartament">Apartament</option>
+          <option value="casa">Casă</option>
+          <option value="comercial">Spațiu Comercial</option>
+        </select>
+      </div>
+      
+      <div style="text-align:left;">
+        <label style="display:block; margin-bottom:10px; color:#ffb74d;">Număr camere:</label>
+        <input type="number" id="numarCamere" min="1" max="10" value="2">
+      </div>
+      
+      <div style="text-align:left;">
+        <label style="display:block; margin-bottom:10px; color:#ffb74d;">Tip finisaj:</label>
+        <select id="tipFinisaj">
+          <option value="economic">Economic</option>
+          <option value="standard" selected>Standard</option>
+          <option value="premium">Premium</option>
+        </select>
+      </div>
+      
+      <div style="text-align:left;">
+        <label style="display:block; margin-bottom:10px; color:#ffb74d;">Suprafață (mp):</label>
+        <input type="number" id="suprafata" min="10" max="500" value="50">
+      </div>
+      
+      <button class="calc-btn" onclick="calculeazaPret()">Calculează</button>
+      
+      <div id="rezultatCalculator"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALE -->
+<section class="testimoniale-section">
+  <div style="max-width:1200px; margin:0 auto;">
+    <h2 style="font-size:36px; color:#ffb74d; text-align:center; margin-bottom:20px;">Ce Spun Clienții Noștri</h2>
+    <p style="text-align:center; margin-bottom:60px; opacity:.8;">Peste 150 de clienți mulțumiți</p>
+    
+    <div class="testimoniale-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client">
+          <div>
+            <h3>Elena Rotaru</h3>
+            <div class="rating">★★★★★</div>
+          </div>
+        </div>
+        <p class="testimonial-text">"Am renovat apartamentul cu IVAnCorpMD. Profesioniști adevărați! Termen respectat, curățenie exemplară și finisaje de calitate. Recomand cu încredere!"</p>
+        <p class="testimonial-location">Apartament 3 camere, Chișinău</p>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client">
+          <div>
+            <h3>Andrei Cebanu</h3>
+            <div class="rating">★★★★★</div>
+          </div>
+        </div>
+        <p class="testimonial-text">"Casă la cheie în 3 luni! Echipa a fost fantastică, au venit cu idei excelente pentru design. Acum avem căminul visat. Mulțumim enorm!"</p>
+        <p class="testimonial-location">Casă 200mp, Ialoveni</p>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Client">
+          <div>
+            <h3>Maria Bivol</h3>
+            <div class="rating">★★★★★</div>
+          </div>
+        </div>
+        <p class="testimonial-text">"Am renovat baia și bucătăria. Lucrare impecabilă! Au fost atenți la fiecare detaliu și ne-au sfătuit cu ce materiale să alegem. Super mulțumită!"</p>
+        <p class="testimonial-location">Baie + Bucătărie, Strășeni</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Vrei să începi proiectul tău?</h2>
+  <p style="margin-bottom:20px;opacity:.8;">Solicită o evaluare gratuită și hai să discutăm despre viziunea ta!</p>
+  <button onclick="window.location.href='contact.html'">Contactează-ne</button>
+</section>
+
+<footer>
+  © 2026 IVAnCorpMD. Toate drepturile rezervate. | <a href="index.html">Acasă</a> | <a href="servicii.html">Servicii</a> | <a href="despre.html">Despre</a> | <a href="galerie.html">Galerie</a> | <a href="blog.html">Blog</a> | <a href="contact.html">Contact</a>
+</footer>
+
+<script>
+function calculeazaPret() {
+  const tip = document.getElementById('tipProprietate').value;
+  const finisaj = document.getElementById('tipFinisaj').value;
+  const suprafata = parseInt(document.getElementById('suprafata').value) || 50;
+  
+  let pretPerMp = 0;
+  
+  if (tip === 'apartament') {
+    pretPerMp = finisaj === 'economic' ? 250 : finisaj === 'standard' ? 400 : 650;
+  } else if (tip === 'casa') {
+    pretPerMp = finisaj === 'economic' ? 300 : finisaj === 'standard' ? 500 : 800;
+  } else {
+    pretPerMp = finisaj === 'economic' ? 350 : finisaj === 'standard' ? 550 : 900;
+  }
+  
+  const pretTotal = suprafata * pretPerMp;
+  
+  document.getElementById('rezultatCalculator').innerHTML = `💰 Cost estimativ: ${pretTotal.toLocaleString()} €`;
+  document.getElementById('rezultatCalculator').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

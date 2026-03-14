@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galerie – IVAnCorpMD | Proiecte Finalizate</title>
+<meta name="description" content="Vezi proiectele noastre finalizate de reparații la cheie în Moldova. Fotografii before/after pentru apartamente, case și spații comerciale.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#121212;color:white;overflow-x:hidden;}
+
+/* NAVIGATION */
+nav{position:fixed;width:100%;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(15px);background:rgba(30,30,30,0.95);z-index:999;border-bottom:1px solid rgba(255,183,77,0.3);}
+nav .logo{font-weight:800;font-size:24px;letter-spacing:2px;color:#ffb74d;text-transform:uppercase;cursor:pointer;transition:.3s;}
+nav .logo:hover{color:#f57c00;transform:scale(1.05);}
+nav a{color:white;text-decoration:none;margin-left:30px;font-weight:500;transition:.3s;position:relative;}
+nav a:hover{color:#ffb74d;}
+nav a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:#ffb74d;transition:.3s;}
+nav a:hover::after{width:100%;}
+
+/* PAGE HEADER */
+.page-header{
+  padding:150px 20px 60px;
+  text-align:center;
+  background: radial-gradient(circle at top left, #ffb74d33, transparent 50%),
+              radial-gradient(circle at bottom right, #f57c00cc, transparent 50%);
+}
+.page-header h1{font-size:48px;color:#ffb74d;margin-bottom:15px;text-transform:uppercase;}
+.page-header p{font-size:18px;opacity:.8;max-width:700px;margin:0 auto;}
+
+/* FILTER BUTTONS */
+.filter-section{
+  padding:20px 60px;
+  text-align:center;
+}
+.filter-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+}
+.filter-btn{
+  padding:10px 25px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,183,77,0.3);
+  border-radius:50px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+.filter-btn:hover,
+.filter-btn.active{
+  background:#ffb74d;
+  color:#121212;
+  border-color:#ffb74d;
+}
+
+/* GALLERY GRID */
+.gallery-section{
+  padding:40px 60px 100px;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(350px, 1fr));
+  gap:30px;
+  max-width:1400px;
+  margin:0 auto;
+}
+.gallery-item{
+  background:rgba(255,255,255,0.03);
+  border-radius:15px;
+  overflow:hidden;
+  transition:.3s;
+  border:1px solid rgba(255,183,77,0.2);
+}
+.gallery-item:hover{
+  transform:translateY(-10px);
+  box-shadow:0 15px 30px rgba(255,183,77,0.2);
+}
+.image-container{
+  position:relative;
+  height:250px;
+  overflow:hidden;
+}
+.image-container img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+.gallery-item:hover .image-container img{
+  transform:scale(1.1);
+}
+.badge{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:#ffb74d;
+  color:#121212;
+  padding:5px 15px;
+  border-radius:50px;
+  font-size:14px;
+  font-weight:600;
+  z-index:2;
+}
+.badge.before{background:#f57c00; color:white; right:auto; left:15px;}
+.gallery-info{
+  padding:20px;
+}
+.gallery-info h3{
+  font-size:20px;
+  color:#ffb74d;
+  margin-bottom:10px;
+}
+.gallery-info p{
+  font-size:14px;
+  opacity:.8;
+  margin-bottom:15px;
+}
+.tags{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.tag{
+  background:rgba(255,183,77,0.1);
+  padding:5px 12px;
+  border-radius:50px;
+  font-size:12px;
+  color:#ffb74d;
+}
+
+/* LIGHTBOX */
+.lightbox{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.95);
+  z-index:1000;
+  justify-content:center;
+  align-items:center;
+}
+.lightbox.show{
+  display:flex;
+}
+.lightbox-content{
+  max-width:90%;
+  max-height:90%;
+  position:relative;
+}
+.lightbox-content img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:10px;
+}
+.lightbox-close{
+  position:absolute;
+  top:-40px;
+  right:0;
+  color:white;
+  font-size:30px;
+  cursor:pointer;
+  background:rgba(255,183,77,0.2);
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.lightbox-close:hover{
+  background:#ffb74d;
+  color:#121212;
+}
+.lightbox-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  color:white;
+  font-size:40px;
+  cursor:pointer;
+  background:rgba(255,183,77,0.2);
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.lightbox-nav:hover{
+  background:#ffb74d;
+  color:#121212;
+}
+.lightbox-prev{left:-70px;}
+.lightbox-next{right:-70px;}
+
+/* FOOTER */
+footer{padding:40px 60px;background:#111;text-align:center;color:#888;}
+footer a{color:#ffb74d;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:15px 20px;flex-direction:column;gap:10px;}
+  nav a{margin:0 15px;}
+  .page-header{padding:120px 20px 40px;}
+  .page-header h1{font-size:36px;}
+  .filter-section{padding:20px;}
+  .gallery-section{padding:20px 20px 60px;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .lightbox-prev{left:10px;}
+  .lightbox-next{right:10px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="window.location.href='index.html'">IVAnCorpMD</div>
+  <div>
+    <a href="index.html">Acasă</a>
+    <a href="servicii.html">Servicii</a>
+    <a href="despre.html">Despre</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Galerie Proiecte</h1>
+  <p>Vezi câteva dintre proiectele noastre finalizate. Fotografii reale cu lucrările noastre în toată Moldova.</p>
+</div>
+
+<div class="filter-section">
+  <div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all">Toate</button>
+    <button class="filter-btn" data-filter="apartament">Apartamente</button>
+    <button class="filter-btn" data-filter="casa">Case</button>
+    <button class="filter-btn" data-filter="comercial">Comercial</button>
+    <button class="filter-btn" data-filter="bathroom">Băi</button>
+    <button class="filter-btn" data-filter="kitchen">Bucătării</button>
+  </div>
+</div>
+
+<section class="gallery-section">
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Project 1 - Apartament -->
+    <div class="gallery-item" data-category="apartament">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Apartament living after renovation">
+      </div>
+      <div class="gallery-info">
+        <h3>Apartament 3 camere, Chișinău</h3>
+        <p>Renovare completă cu design modern. Living open space cu bucătărie.</p>
+        <div class="tags">
+          <span class="tag">Apartament</span>
+          <span class="tag">Living</span>
+          <span class="tag">Modern</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 - Baie -->
+    <div class="gallery-item" data-category="apartament bathroom">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600" alt="Baie renovată">
+      </div>
+      <div class="gallery-info">
+        <h3>Baie modernă, Strășeni</h3>
+        <p>Înlocuire completă instalații sanitare, gresie și faianță.</p>
+        <div class="tags">
+          <span class="tag">Baie</span>
+          <span class="tag">Sanitare</span>
+          <span class="tag">Modern</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 - Casă -->
+    <div class="gallery-item" data-category="casa">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600" alt="Casă renovată exterior">
+      </div>
+      <div class="gallery-info">
+        <h3>Vila 2 etaje, Ialoveni</h3>
+        <p>Renovare completă exterior+interior, izolație termică, fațadă modernă.</p>
+        <div class="tags">
+          <span class="tag">Casă</span>
+          <span class="tag">Exterior</span>
+          <span class="tag">Premium</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4 - Bucătărie -->
+    <div class="gallery-item" data-category="apartament kitchen">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600" alt="Bucătărie modernă">
+      </div>
+      <div class="gallery-info">
+        <h3>Bucătărie open space, Chișinău</h3>
+        <p>Mobilier la comandă, insulă centrală, electrocasnice încorporate.</p>
+        <div class="tags">
+          <span class="tag">Bucătărie</span>
+          <span class="tag">Mobilier</span>
+          <span class="tag">Design</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 5 - Comercial -->
+    <div class="gallery-item" data-category="comercial">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600" alt="Birou modern">
+      </div>
+      <div class="gallery-info">
+        <h3>Spațiu office, Centrul Chișinău</h3>
+        <p>Renovare completă birouri, design corporate, iluminat profesional.</p>
+        <div class="tags">
+          <span class="tag">Comercial</span>
+          <span class="tag">Birou</span>
+          <span class="tag">Corporate</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 6 - Dormitor -->
+    <div class="gallery-item" data-category="apartament">
+      <div class="image-container">
+        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600" alt="Dormitor modern">
+      </div>
+      <div class="gallery-info">
+        <h3>Dormitor matrimonial, Botanica</h3>
+        <p>Renovare și amenajare dormitor cu dressing și baie proprie.</p>
+        <div class="tags">
+          <span class="tag">Dormitor</span>
+          <span class="tag">Dressing</span>
+          <span class="tag">Modern</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox for image preview -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-content">
+    <span class="lightbox-close" onclick="closeLightbox()">×</span>
+    <span class="lightbox-nav lightbox-prev" onclick="changeImage(-1)">‹</span>
+    <img id="lightbox-img" src="" alt="">
+    <span class="lightbox-nav lightbox-next" onclick="changeImage(1)">›</span>
+  </div>
+</div>
+
+<footer>
+  © 2026 IVAnCorpMD. Toate drepturile rezervate. | <a href="index.html">Acasă</a> | <a href="servicii.html">Servicii</a> | <a href="galerie.html">Galerie</a> | <a href="contact.html">Contact</a>
+</footer>
+
+<script>
+// Filter functionality
+const filterButtons = document.querySelectorAll('.filter-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    // Update active button
+    filterButtons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+    
+    const filterValue = button.getAttribute('data-filter');
+    
+    galleryItems.forEach(item => {
+      if (filterValue === 'all' || item.getAttribute('data-category').includes(filterValue)) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+
+// Lightbox functionality
+let currentImageIndex = 0;
+const images = [];
+
+// Collect all gallery images
+document.querySelectorAll('.gallery-item .image-container img').forEach((img, index) => {
+  img.addEventListener('click', () => {
+    currentImageIndex = index;
+    openLightbox(img.src);
+  });
+  
+  // Store image sources for navigation
+  images.push(img.src);
+});
+
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+}
+
+function changeImage(direction) {
+  currentImageIndex = (currentImageIndex + direction + images.length) % images.length;
+  document.getElementById('lightbox-img').src = images[currentImageIndex];
+}
+
+// Close lightbox with Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeLightbox();
+  }
+});
+</script>
+
+</body>
+</html>
